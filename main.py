@@ -22,6 +22,8 @@ def main():
 
         parent = list(range(n))
         size = [1] * n
+        par = parent
+        sz = size
         total = 0
         taken = 0
         need = n - 1
@@ -30,19 +32,19 @@ def main():
             if u == v:
                 continue
             # find root of u, path halving
-            while parent[u] != u:
-                parent[u] = parent[parent[u]]
-                u = parent[u]
+            while par[u] != u:
+                par[u] = par[par[u]]
+                u = par[u]
             ru = u
             # find root of v, path halving
-            while parent[v] != v:
-                parent[v] = parent[parent[v]]
-                v = parent[v]
+            while par[v] != v:
+                par[v] = par[par[v]]
+                v = par[v]
             if ru != v:
-                if size[ru] < size[v]:
+                if sz[ru] < sz[v]:
                     ru, v = v, ru
-                parent[v] = ru
-                size[ru] += size[v]
+                par[v] = ru
+                sz[ru] += sz[v]
                 total += w
                 taken += 1
                 if taken == need:
