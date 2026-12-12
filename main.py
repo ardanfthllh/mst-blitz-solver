@@ -1,11 +1,18 @@
 import os
+import sys
 
 INPUT_DIR = "/input"
 OUTPUT_DIR = "/output"
 
 
 def main():
-    name = os.listdir(INPUT_DIR)[0]
+    names = [n for n in os.listdir(INPUT_DIR) if n.endswith(".in")]
+    if not names:
+        # No batch mounted: say so instead of dying on an IndexError that
+        # hides which directory was empty.
+        print(f"main.py: no .in batch in {INPUT_DIR}", file=sys.stderr)
+        return 1
+    name = names[0]
     with open(os.path.join(INPUT_DIR, name), "rb") as f:
         data = f.read()
 
@@ -52,10 +59,12 @@ def main():
 
         answer = total if taken == need else -1
 
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
     with open(os.path.join(OUTPUT_DIR, name[:-3] + ".out"), "wb") as f:
         f.write(str(answer).encode())
         f.write(b"\n")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
